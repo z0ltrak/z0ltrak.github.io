@@ -1,0 +1,82 @@
+---
+layout: default
+title: Home
+---
+
+<div class="xp-window">
+  <div class="xp-titlebar">
+    <span class="xp-titlebar-text">
+      <span class="xp-titlebar-icon">🖥️</span>
+      z0ltrak — malware teardowns
+    </span>
+    <div class="xp-titlebar-buttons">
+      <span class="xp-btn xp-btn-min">─</span>
+      <span class="xp-btn xp-btn-max">□</span>
+      <span class="xp-btn xp-btn-close">✕</span>
+    </div>
+  </div>
+  <div class="xp-body hero-body">
+    <h1>z0ltrak</h1>
+    <p class="tagline">malware analysis &amp; reverse engineering teardowns</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="stat-num">{{ site.teardowns | size }}</div>
+        <div class="stat-label">teardowns</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">{{ site.teardowns | map: "malware_family" | uniq | size }}</div>
+        <div class="stat-label">families</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="xp-window">
+  <div class="xp-titlebar">
+    <span class="xp-titlebar-text">
+      <span class="xp-titlebar-icon">📂</span>
+      C:\teardowns
+    </span>
+    <div class="xp-titlebar-buttons">
+      <span class="xp-btn xp-btn-min">─</span>
+      <span class="xp-btn xp-btn-max">□</span>
+      <span class="xp-btn xp-btn-close">✕</span>
+    </div>
+  </div>
+  <div class="xp-body">
+    <div class="teardown-list">
+      {% assign sorted = site.teardowns | sort: "date" | reverse %}
+      {% for teardown in sorted %}
+      <a href="{{ teardown.url | relative_url }}" class="teardown-card">
+        <div class="teardown-card-header">
+          <span class="teardown-card-title">{{ teardown.title }}</span>
+          <span class="teardown-card-date">{{ teardown.date | date: "%Y-%m-%d" }}</span>
+        </div>
+        {% if teardown.description %}
+        <div class="teardown-card-desc">{{ teardown.description }}</div>
+        {% endif %}
+        <div class="teardown-tags">
+          {% if teardown.malware_type %}
+          <span class="tag tag-malware">{{ teardown.malware_type }}</span>
+          {% endif %}
+          {% if teardown.platform %}
+          <span class="tag tag-platform">{{ teardown.platform }}</span>
+          {% endif %}
+          {% if teardown.severity %}
+          <span class="tag tag-severity-{{ teardown.severity | downcase }}">{{ teardown.severity }}</span>
+          {% endif %}
+          {% for tag in teardown.tags %}
+          <span class="tag tag-technique">{{ tag }}</span>
+          {% endfor %}
+        </div>
+      </a>
+      {% endfor %}
+
+      {% if site.teardowns.size == 0 %}
+      <p style="color: var(--text-muted); text-align: center; padding: 32px;">
+        No teardowns yet. Check back soon.
+      </p>
+      {% endif %}
+    </div>
+  </div>
+</div>

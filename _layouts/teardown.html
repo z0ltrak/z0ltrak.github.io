@@ -1,0 +1,71 @@
+---
+layout: default
+---
+
+<a href="{{ '/' | relative_url }}" class="back-link">&#8592; back to teardowns</a>
+
+<div class="xp-window">
+  <div class="xp-titlebar">
+    <span class="xp-titlebar-text">
+      <span class="xp-titlebar-icon">🔬</span>
+      {{ page.title }}
+    </span>
+    <div class="xp-titlebar-buttons">
+      <span class="xp-btn xp-btn-min">─</span>
+      <span class="xp-btn xp-btn-max">□</span>
+      <span class="xp-btn xp-btn-close">✕</span>
+    </div>
+  </div>
+  <div class="xp-body">
+
+    <div class="teardown-meta">
+      <div class="meta-item">
+        <span class="meta-label">Date</span>
+        <span class="meta-value">{{ page.date | date: "%Y-%m-%d" }}</span>
+      </div>
+      {% if page.malware_family %}
+      <div class="meta-item">
+        <span class="meta-label">Family</span>
+        <span class="meta-value">{{ page.malware_family }}</span>
+      </div>
+      {% endif %}
+      {% if page.malware_type %}
+      <div class="meta-item">
+        <span class="meta-label">Type</span>
+        <span class="meta-value">{{ page.malware_type }}</span>
+      </div>
+      {% endif %}
+      {% if page.platform %}
+      <div class="meta-item">
+        <span class="meta-label">Platform</span>
+        <span class="meta-value">{{ page.platform }}</span>
+      </div>
+      {% endif %}
+      {% if page.severity %}
+      <div class="meta-item">
+        <span class="meta-label">Severity</span>
+        <span class="meta-value">{{ page.severity }}</span>
+      </div>
+      {% endif %}
+    </div>
+
+    {% if page.tags %}
+    <div class="teardown-tags" style="margin-bottom: 20px;">
+      {% for tag in page.tags %}
+      <span class="tag tag-technique">{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    {% if page.repo %}
+    <a href="{{ page.repo }}" class="repo-link" target="_blank" rel="noopener">
+      &#128194; View Analysis Repository
+    </a>
+    {% endif %}
+
+  </div>
+</div>

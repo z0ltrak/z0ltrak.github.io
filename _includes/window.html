@@ -1,0 +1,16 @@
+<div class="xp-window">
+  <div class="xp-titlebar">
+    <span class="xp-titlebar-text">
+      <span class="xp-titlebar-icon">{{ include.icon | default: "📁" }}</span>
+      {{ include.title }}
+    </span>
+    <div class="xp-titlebar-buttons">
+      <span class="xp-btn xp-btn-min">─</span>
+      <span class="xp-btn xp-btn-max">□</span>
+      <span class="xp-btn xp-btn-close">✕</span>
+    </div>
+  </div>
+  <div class="xp-body {{ include.body_class }}">
+    {{ include.content }}
+  </div>
+</div>

@@ -1,0 +1,31 @@
+title: "z0ltrak // malware teardowns"
+description: "Malware analysis, reverse engineering, and teardown research by z0ltrak."
+url: "https://z0ltrak.github.io"
+baseurl: ""
+author: "z0ltrak"
+
+markdown: kramdown
+highlighter: rouge
+permalink: /posts/:title/
+
+collections:
+  teardowns:
+    output: true
+    permalink: /teardowns/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: "teardowns"
+    values:
+      layout: "teardown"
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

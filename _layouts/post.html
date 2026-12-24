@@ -1,0 +1,22 @@
+---
+layout: default
+---
+
+<a href="{{ '/' | relative_url }}" class="back-link">&#8592; back</a>
+
+<div class="xp-window">
+  <div class="xp-titlebar">
+    <span class="xp-titlebar-text">
+      <span class="xp-titlebar-icon">📝</span>
+      {{ page.title }}
+    </span>
+    <div class="xp-titlebar-buttons">
+      <span class="xp-btn xp-btn-min">─</span>
+      <span class="xp-btn xp-btn-max">□</span>
+      <span class="xp-btn xp-btn-close">✕</span>
+    </div>
+  </div>
+  <div class="xp-body prose">
+    {{ content }}
+  </div>
+</div>
