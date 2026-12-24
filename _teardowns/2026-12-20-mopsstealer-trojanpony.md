@@ -95,7 +95,7 @@ for i in range(len(decoded)):
 
 After u32 decoding, the data hits AES-256-GCM through the Windows BCrypt API. The stub loads `bcrypt.dll` dynamically, with the library name stored as a reversed stack string (`"lld.tpyrcb"`).
 
-Here's where I burned time: I initially used the wrong nonce/tag pair for chunk 2. The EXPL struct has two sets and the stub uses Nonce2/Tag2 for the primary payload path. The RBP-relative addressing had me off by an offset because `rbp = rsi + 0x10`.
+I burned time here because I initially used the wrong nonce/tag pair for chunk 2. The EXPL struct has two sets and the stub uses Nonce2/Tag2 for the primary payload path. The RBP-relative addressing had me off by an offset because `rbp = rsi + 0x10`.
 
 AES-GCM decryption succeeded... but the output was still pure noise. Entropy: ~8.0 bits/byte. No PE header. Another layer.
 
@@ -108,13 +108,13 @@ The layer that took the most work. A custom stream cipher built from two well-kn
 
 Each byte is XORed with the top byte of an intermediate value from bit-shifting and mixing. The state update feeds the loop counter back, making the sequence position-dependent.
 
-Implementing this in Python required tracking 64-bit unsigned arithmetic carefully — Python's arbitrary-precision integers don't overflow the way x86 registers do.
+Implementing this in Python required tracking 64-bit unsigned arithmetic carefully. Python's arbitrary-precision integers don't overflow the way x86 registers do, so every intermediate needs `& 0xFFFFFFFFFFFFFFFF`.
 
 After PRNG decryption, chunk 2 starts with `"BNDL"` (Bundle), and inside that, finally, a valid PE with the `"MZ"` header.
 
-## The Payload: 727 KB of Evil
+## The payload
 
-PE32+ x86-64 binary with 10 sections, including `.strenc` for encrypted strings. The import table is completely empty — every API call is resolved dynamically.
+PE32+ x86-64 binary, 727 KB, 10 sections, including `.strenc` for encrypted strings. The import table is completely empty. Every API call is resolved dynamically at runtime.
 
 ### .strenc String Decryption
 
@@ -130,7 +130,7 @@ plaintext[i] = ROR8(ciphertext[i], shift) XOR key_byte
 - **Persistence**: `C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe`
 - **Anti-analysis**: CPUID hypervisor bit, GPU name checks (VBox/VMware/QEMU/Parallels/Xen), driver enumeration
 - **AMSI bypass**: loads `amsi.dll`, targets `AmsiOpenSession`
-- **Anti-kill**: `RtlSetProcessIsCritical` — killing the process causes a BSOD
+- **Anti-kill**: `RtlSetProcessIsCritical`. Killing the process causes a BSOD
 - **UAC bypass**: COM Elevation Moniker with CLSID `{3E5FC7F9-9A51-4367-9063-A120244FBEC7}`
 - **Campaign ID**: `8894987090`
 
@@ -145,9 +145,9 @@ plaintext[i] = ROR8(ciphertext[i], shift) XOR key_byte
 | AI tools | `.claude`, `.codex`, `.gemini` folders |
 | VPN | Configs and credentials |
 
-## The Bigger Picture: 3,500+ Trojanized Repos
+## Campaign scale
 
-One sample is a data point. The full picture from Socket and AIR Security research:
+One sample is a data point. Socket (December 7, 2026) and AIR Security (November 26, 2026) published the full picture:
 
 - **3,560+** malicious repositories across **350+** GitHub accounts
 - **220** lure families: game mods, cracked software, AI tools, crypto bots
@@ -187,13 +187,13 @@ One sample is a data point. The full picture from Socket and AIR Security resear
 | Nov 24-25, 2026 | `moooooooooooops.cv` | Mass repo deployment (3,500+) |
 | Dec 8, 2026 | | GitHub removes 112 repos, 150+ accounts |
 
-## Lessons Learned
+## Notes
 
-**On the crypto**: Triple-layered encryption sounds impressive, but each layer individually is well-understood. The strength isn't in any single layer — it's in the combination, which forces an analyst to correctly reverse all three before seeing the payload. Getting one nonce wrong means the whole chain fails silently.
+Triple-layered encryption sounds impressive, but each layer individually is well-understood. The strength is in the combination. An analyst has to correctly reverse all three before seeing the payload, and getting one nonce wrong means the whole chain fails silently.
 
-**On the analysis**: The hardest part wasn't any one technique — it was the error-stacking. When your AES output looks wrong, you don't immediately know if it's the wrong key, wrong nonce, wrong chunk, wrong ciphertext range, or a missing layer.
+The hardest part was not any single technique. It was the error-stacking. When your AES output looks wrong, you don't immediately know if it's the wrong key, wrong nonce, wrong chunk, wrong ciphertext range, or a missing layer. I burned a lot of time chasing the wrong nonce/tag pair for chunk 2 before realizing the binary's addressing was offset by `0x10`.
 
-**On AI tool targeting**: The inclusion of `.claude`, `.codex`, and `.gemini` in the steal list is a signal. As AI coding assistants become standard, their local configs become high-value targets: API keys, conversation history, project context. This will get worse.
+The inclusion of `.claude`, `.codex`, and `.gemini` in the steal list says something about where things are going. As AI coding assistants become standard developer tools, their local configs become high-value targets: API keys, conversation history, project context.
 
 ---
 

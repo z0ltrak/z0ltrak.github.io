@@ -11,7 +11,7 @@ Security researcher focused on malware analysis and reverse engineering. I tear 
 
 ## what's here
 
-Each teardown is a deep dive into a malware sample — static analysis, dynamic behavior, network indicators, and anything else worth noting. The corresponding GitHub repositories contain the raw analysis artifacts: YARA rules, IOCs, decompiled code, pcaps, and tools used.
+Each teardown is a deep dive into a malware sample: static analysis, dynamic behavior, network indicators, and anything else worth noting. The corresponding GitHub repositories contain the raw analysis artifacts: YARA rules, IOCs, decompiled code, pcaps, and tools used.
 
 ## tools of the trade
 

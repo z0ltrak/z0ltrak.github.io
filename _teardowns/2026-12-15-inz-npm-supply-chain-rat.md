@@ -16,7 +16,7 @@ repo: "https://github.com/z0ltrak/inz-teardown"
 
 I recently came across a multi-stage npm supply-chain malware sample spreading through GitHub repositories. The initial payload was disguised as a Font Awesome font file (`fa-solid-700.ttf`) inside what looked like a student assignment repo. What started as "let me deobfuscate this JavaScript" turned into weeks of peeling back layers: five nested eval wrappers, XOR-encrypted payloads fetched over HTTP, C2 addresses pulled from the Ethereum blockchain, and a 1.5 MB injector protected by a custom virtual machine with 1,336 dispatch cases.
 
-This post walks through the entire kill chain and, more importantly, the actual methodology I used to break the obfuscation at each stage.
+I covered the full kill chain below, but the bulk of the post is about the deobfuscation methodology. The Ethereum dead-drop and npm supply-chain vector are well documented. What I have not seen published is a detailed walkthrough of how to systematically break VM-protected JavaScript at this scale.
 
 ## Sample Hashes (SHA-256)
 
@@ -93,13 +93,13 @@ function decrypt(data, key) {
 
 One interesting pattern: the dropper runs every decrypted payload **twice**. Once as a detached child process and once via `eval()` in the current process. Belt and suspenders.
 
-## Stage 4: boot.js — obfuscator.io with RC4
+## Stage 4: boot.js (obfuscator.io + RC4)
 
-**Size**: 71 KB. **Obfuscation**: obfuscator.io with RC4 string encryption, array rotation, self-defending anti-tamper.
+71 KB, single line. obfuscator.io output with RC4 string encryption, array rotation, and self-defending anti-tamper.
 
-**Gotcha**: The self-defending code regex-checks function `.toString()` output. If you beautify the source before patching this out, it enters an infinite loop. Work with the minified source or null out the self-defending functions first.
+Watch out: the self-defending code regex-checks function `.toString()` output. If you beautify the source before patching this out, it enters an infinite loop. Work with the minified source or null out the self-defending functions first.
 
-### What boot.js does
+### boot.js behavior
 
 1. **Fingerprints the host**: hostname, username, platform, arch, CPUs, memory, MAC address
 2. **Filters sandboxes**: 20+ checks (`ec2`, `azure`, `jenkins`, `github-actions`, `sandbox`, `cuckoo`, `kali`, `docker`, `vm-`, `qemu`...)
@@ -108,13 +108,13 @@ One interesting pattern: the dropper runs every decrypted payload **twice**. Onc
 5. **Generates a Python loader**: secondary execution channel independent of Node
 6. **Exfiltrates `process.env`**: POST to `/verify-human/<V>`. Any API keys, tokens, or credentials in the environment are gone on first run.
 
-## Stage 5: inz_js.js — Where It Gets Interesting
+## Stage 5: inz_js.js (the VM-protected injector)
 
-**Size**: 1,561,935 bytes. **Obfuscation**: Custom VM with bytecode dispatch.
+1,561,935 bytes. Custom VM with bytecode dispatch.
 
-This is the desktop application injector — the component that backdoors VSCode, Cursor, Antigravity, Discord, and GitHub Desktop. Protected by the most aggressive JavaScript obfuscation I have encountered.
+The desktop application injector. It backdoors VSCode, Cursor, Antigravity, Discord, and GitHub Desktop, and it is protected by the most aggressive JavaScript obfuscation I have encountered.
 
-### Understanding the VM Architecture
+### VM architecture
 
 ```
 Bytes 0-717:         UGQFCH    hash function (seed: 0x9e3779b9)
@@ -126,7 +126,7 @@ Bytes 136069-136136: mvkXs3r   array slice
 Bytes 136137+:       meWAdu    VM dispatcher (1,336 case labels)
 ```
 
-The VM works like this:
+Execution flow:
 
 1. `meWAdu` receives a **bytecode array**: a list of integers
 2. The dispatch loop: `while (kXs_xl(array) !== target) switch (kXs_xl(array)) { ... }`
@@ -153,11 +153,11 @@ The output is always printable ASCII (0x20–0x7E). I initially hoped I could fi
 
 ### Three Attempts at Deobfuscation
 
-**Attempt 1 — Pure static resolution**: Trace seed values from literals. Resolved ~4,000 strings. Good start, not enough.
+**Attempt 1, pure static resolution.** Trace seed values from literals. Resolved ~4,000 strings. Good start, not enough.
 
-**Attempt 2 — Track bytecode mutations**: Simulate the array state across case blocks. Failed silently because JavaScript's `Number('-0x94')` returns `NaN`, not `-148`. After fixing with `new Function('return [...]')()`, got ~6,000 strings but ~1,000 were wrong.
+**Attempt 2, track bytecode mutations.** Simulate the array state across case blocks. Failed silently because JavaScript's `Number('-0x94')` returns `NaN`, not `-148`. After fixing with `new Function('return [...]')()`, got ~6,000 strings but ~1,000 were wrong.
 
-**Attempt 3 — VM ground truth + hybrid verification**: Hook `skQSkV` and run the actual VM for the first ~500 case blocks. Cross-reference static results against VM captures.
+**Attempt 3, VM ground truth + hybrid verification.** Hook `skQSkV` and run the actual VM for the first ~500 case blocks. Cross-reference static results against VM captures.
 
 | Metric | Value |
 |--------|-------|
@@ -169,9 +169,9 @@ The output is always printable ASCII (0x20–0x7E). I initially hoped I could fi
 
 **83.2%** was enough to understand the full behavior.
 
-### What inz_js.js Actually Does
+### Injector behavior
 
-With 83% of strings decoded, the injector's behavior becomes readable:
+With 83% of strings decoded, the injector's behavior is readable:
 
 1. Resolve C2 via Ethereum → extract IP
 2. Fetch injection payloads for each target app
@@ -183,7 +183,7 @@ With 83% of strings decoded, the injector's behavior becomes readable:
    - Atomic write: `.inz.tmp` → `renameSync`
 4. Check injection markers (`__inzCR`, `__inzRQ`) to avoid double-injection
 
-## Stage 6: cb.js — The RAT
+## Stage 6: cb.js (the RAT)
 
 **C2**: Socket.IO, real-time bidirectional. **Session ID format**: `hostname$username`.
 
@@ -203,7 +203,7 @@ With 83% of strings decoded, the injector's behavior becomes readable:
 | `ss_upd` | Self-update |
 | `ss_prc` | List processes |
 
-## Stage 7: npm_migrate.js — The Persistence Trick
+## Stage 7: npm_migrate.js (persistence)
 
 93 lines, unobfuscated, and my favorite piece of tradecraft in the entire chain.
 
@@ -257,20 +257,18 @@ Developers using nvm with 10+ Node versions installed? Every single one gets bac
 
 Active development spanning 15+ months.
 
-## Takeaways
+## What I would do differently
 
-**For analysts encountering VM-obfuscated JavaScript**:
-- Map the VM architecture first (dispatcher, bytecode array, decoder, namespace)
-- Try static resolution first for the low-hanging fruit
-- Use the actual VM as a ground truth oracle for verification
-- Hybrid approach (static + selective VM execution) can get you to 80%+ coverage
-- Bytecode array mutations are the main enemy of static analysis
+If I were to do this again, I would build a full bytecode array state tracker: a lightweight interpreter that executes only the array mutations in each case block, in order, without running the actual payload logic. That would give correct seeds for 100% of call sites. The complication is the double call to `kXs_xl` (once per `while` check, once per `switch`), which means the array state changes between the condition check and the case body.
 
-**For defenders**:
-- `preinstall` hooks remain the dominant initial execution vector
-- Blockchain C2 is becoming standard — detection needs to focus on anomalous RPC calls from non-blockchain apps
-- npm CLI integrity monitoring is non-negotiable in dev environments
-- The `.node_modules` dotfolder in `$HOME` is a perfect hiding spot
+83.2% deobfuscation coverage was enough to understand everything. Full 100% would require building a complete bytecode interpreter, which is a fun project but was not necessary for the analysis. Sometimes good enough is good enough.
+
+## Detection notes
+
+- `preinstall` hooks remain the dominant initial execution vector in npm
+- Blockchain C2 is becoming standard. Detection needs to focus on anomalous RPC calls from non-blockchain apps
+- npm CLI integrity monitoring is non-negotiable in dev environments. Check `cli.js` file sizes periodically
+- The `.node_modules` dotfolder in `$HOME` is a perfect hiding spot. It looks legitimate
 
 ---
 
