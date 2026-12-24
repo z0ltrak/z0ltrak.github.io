@@ -346,13 +346,23 @@ body::before {
   letter-spacing: 0.5px;
   text-transform: lowercase;
 }
-.tag-malware   { background: rgba(204, 51, 51, 0.15); color: #ee6666; border: 1px solid rgba(204, 51, 51, 0.3); }
-.tag-technique { background: rgba(230, 138, 0, 0.12); color: #eea844; border: 1px solid rgba(230, 138, 0, 0.25); }
-.tag-platform  { background: rgba(51, 102, 170, 0.15); color: #6699cc; border: 1px solid rgba(51, 102, 170, 0.3); }
-.tag-tool      { background: rgba(60, 154, 60, 0.12); color: #66aa66; border: 1px solid rgba(60, 154, 60, 0.25); }
+/* Type tags */
+.tag-malware    { background: rgba(204, 51, 51, 0.15); color: #ee6666; border: 1px solid rgba(204, 51, 51, 0.3); }
+.tag-technique  { background: rgba(230, 138, 0, 0.12); color: #eea844; border: 1px solid rgba(230, 138, 0, 0.25); }
+.tag-platform   { background: rgba(51, 102, 170, 0.15); color: #6699cc; border: 1px solid rgba(51, 102, 170, 0.3); }
+.tag-tool       { background: rgba(60, 154, 60, 0.12); color: #66aa66; border: 1px solid rgba(60, 154, 60, 0.25); }
+.tag-evasion    { background: rgba(160, 60, 200, 0.12); color: #bb77dd; border: 1px solid rgba(160, 60, 200, 0.25); }
+.tag-exploit    { background: rgba(200, 50, 80, 0.15); color: #dd6688; border: 1px solid rgba(200, 50, 80, 0.3); }
+.tag-crypto     { background: rgba(0, 170, 170, 0.12); color: #55bbbb; border: 1px solid rgba(0, 170, 170, 0.25); }
+.tag-persistence{ background: rgba(180, 130, 40, 0.12); color: #ccaa44; border: 1px solid rgba(180, 130, 40, 0.25); }
+.tag-c2         { background: rgba(100, 60, 180, 0.15); color: #9977cc; border: 1px solid rgba(100, 60, 180, 0.3); }
+.tag-injection  { background: rgba(200, 100, 40, 0.12); color: #dd8844; border: 1px solid rgba(200, 100, 40, 0.25); }
+
+/* Severity tags */
 .tag-severity-high     { background: rgba(204, 51, 51, 0.2); color: #ff6666; border: 1px solid rgba(204, 51, 51, 0.4); }
 .tag-severity-medium   { background: rgba(230, 138, 0, 0.15); color: #eea844; border: 1px solid rgba(230, 138, 0, 0.3); }
 .tag-severity-low      { background: rgba(60, 154, 60, 0.15); color: #66aa66; border: 1px solid rgba(60, 154, 60, 0.3); }
+.tag-severity-critical { background: rgba(180, 0, 0, 0.25); color: #ff4444; border: 1px solid rgba(180, 0, 0, 0.5); }
 
 /* --- Teardown Detail Page --- */
 .teardown-meta {

@@ -66,7 +66,24 @@ title: Home
           <span class="tag tag-severity-{{ teardown.severity | downcase }}">{{ teardown.severity }}</span>
           {% endif %}
           {% for tag in teardown.tags %}
+          {% assign t = tag | downcase %}
+          {% if t contains "evasion" or t contains "bypass" or t contains "anti-" or t contains "amsi" %}
+          <span class="tag tag-evasion">{{ tag }}</span>
+          {% elsif t contains "exploit" or t contains "cve-" or t contains "overflow" or t contains "rce" %}
+          <span class="tag tag-exploit">{{ tag }}</span>
+          {% elsif t contains "crypto" or t contains "aes" or t contains "xor" or t contains "encrypt" or t contains "obfuscat" %}
+          <span class="tag tag-crypto">{{ tag }}</span>
+          {% elsif t contains "persist" or t contains "sideload" or t contains "hijack" or t contains "dll-" or t contains "schedule" %}
+          <span class="tag tag-persistence">{{ tag }}</span>
+          {% elsif t contains "c2" or t contains "c&c" or t contains "beacon" or t contains "socket" or t contains "websocket" or t contains "ethereum" %}
+          <span class="tag tag-c2">{{ tag }}</span>
+          {% elsif t contains "inject" or t contains "hollow" or t contains "app-inject" %}
+          <span class="tag tag-injection">{{ tag }}</span>
+          {% elsif t contains "edr" or t contains "hook" or t contains "unhook" or t contains "syscall" or t contains "ntdll" %}
+          <span class="tag tag-evasion">{{ tag }}</span>
+          {% else %}
           <span class="tag tag-technique">{{ tag }}</span>
+          {% endif %}
           {% endfor %}
         </div>
       </a>
