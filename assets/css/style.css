@@ -168,7 +168,7 @@ body::before {
 /* --- Main Layout --- */
 .desktop {
   flex: 1;
-  max-width: 960px;
+  max-width: 1100px;
   width: 100%;
   margin: 32px auto;
   padding: 0 24px;
@@ -242,7 +242,7 @@ body::before {
 /* --- Index: Hero Window --- */
 .hero-body {
   text-align: center;
-  padding: 48px 24px;
+  padding: 32px 24px;
 }
 
 .hero-body h1 {
@@ -284,17 +284,18 @@ body::before {
 
 /* --- Teardown Card --- */
 .teardown-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
 }
 
 .teardown-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
-  padding: 20px 24px;
+  padding: 16px 20px;
   transition: all 0.2s;
   text-decoration: none;
 }
@@ -308,28 +309,31 @@ body::before {
 
 .teardown-card-header {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 8px;
+  gap: 8px;
+  margin-bottom: 6px;
 }
 
 .teardown-card-title {
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .teardown-card-date {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   font-family: var(--font-mono);
+  white-space: nowrap;
 }
 
 .teardown-card-desc {
   color: var(--text-secondary);
-  font-size: 0.9rem;
-  line-height: 1.5;
-  margin-bottom: 12px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin-bottom: 10px;
+  flex: 1;
 }
 
 .teardown-tags {
@@ -537,14 +541,18 @@ body::before {
 .back-link:hover { color: var(--text-link); }
 
 /* --- Responsive --- */
+@media (max-width: 768px) {
+  .teardown-list { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 640px) {
   .taskbar { padding: 0 12px; }
   .taskbar-tabs { display: none; }
   .desktop { padding: 0 12px; margin: 16px auto; }
   .xp-body { padding: 16px; }
-  .hero-body { padding: 32px 16px; }
+  .hero-body { padding: 24px 16px; }
   .hero-body h1 { font-size: 1.5rem; }
   .hero-body .hero-stats { gap: 16px; }
-  .teardown-card { padding: 16px; }
+  .teardown-card { padding: 14px; }
   .teardown-card-header { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
