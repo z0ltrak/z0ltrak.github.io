@@ -5,7 +5,7 @@ description: "Automated threat intelligence extraction pipeline. Static and dyna
 category: "research / tool"
 language: "Python + Docker"
 status: "active"
-icon: "🔬"
+icon: ">"
 tags: ["threat-intelligence", "mitre-attck", "stix", "cape-sandbox", "static-analysis", "dynamic-analysis", "automation", "yara"]
 repo: "https://github.com/z0ltrak/MalWhere"
 ---

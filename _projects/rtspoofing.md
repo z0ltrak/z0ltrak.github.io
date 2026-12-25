@@ -5,7 +5,7 @@ description: "RTSP/RTP man-in-the-middle proxy for recording and replaying IP ca
 category: "offensive tool"
 language: "Rust + Python"
 status: "active"
-icon: "📹"
+icon: ">"
 presented_at: "Barcelona Cybersecurity Congress, Nov 2026"
 tags: ["rtsp", "rtp", "mitm", "arp-spoofing", "video-surveillance", "iot", "rust", "tokio"]
 repo: "https://github.com/z0ltrak/RTSpoofing"

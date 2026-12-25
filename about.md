@@ -1,7 +1,7 @@
 ---
 layout: page
 title: about
-icon: "👤"
+icon: ">"
 permalink: /about/
 ---
 

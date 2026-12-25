@@ -6,7 +6,7 @@ title: Home
 <div class="xp-window">
   <div class="xp-titlebar">
     <span class="xp-titlebar-text">
-      <span class="xp-titlebar-icon">🖥️</span>
+      <span class="xp-titlebar-icon">&gt;</span>
       z0ltrak
     </span>
     <div class="xp-titlebar-buttons">
@@ -39,7 +39,7 @@ title: Home
 <div class="xp-window" id="teardowns">
   <div class="xp-titlebar">
     <span class="xp-titlebar-text">
-      <span class="xp-titlebar-icon">🦠</span>
+      <span class="xp-titlebar-icon">&gt;</span>
       C:\teardowns
     </span>
     <div class="xp-titlebar-buttons">
@@ -101,7 +101,7 @@ title: Home
 <div class="xp-window" id="projects">
   <div class="xp-titlebar">
     <span class="xp-titlebar-text">
-      <span class="xp-titlebar-icon">🔧</span>
+      <span class="xp-titlebar-icon">&gt;</span>
       C:\projects
     </span>
     <div class="xp-titlebar-buttons">
@@ -116,7 +116,7 @@ title: Home
       {% for project in sorted_projects %}
       <a href="{{ project.url | relative_url }}" class="teardown-card">
         <div class="teardown-card-header">
-          <span class="teardown-card-title">{{ project.icon | default: "🔧" }} {{ project.title }}</span>
+          <span class="teardown-card-title">{{ project.title }}</span>
           <span class="teardown-card-date">{{ project.category }}</span>
         </div>
         {% if project.description %}

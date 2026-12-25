@@ -7,7 +7,7 @@ layout: default
 <div class="xp-window">
   <div class="xp-titlebar">
     <span class="xp-titlebar-text">
-      <span class="xp-titlebar-icon">{{ page.icon | default: "🔧" }}</span>
+      <span class="xp-titlebar-icon">&gt;</span>
       {{ page.title }}
     </span>
     <div class="xp-titlebar-buttons">
@@ -59,13 +59,13 @@ layout: default
 
     {% if page.repo %}
     <a href="{{ page.repo }}" class="repo-link" target="_blank" rel="noopener">
-      &#128194; View Repository
+      &gt; View Repository
     </a>
     {% endif %}
 
     {% if page.paper %}
     <a href="{{ page.paper }}" class="repo-link" target="_blank" rel="noopener" style="margin-left: 8px;">
-      &#128196; Read Paper
+      &gt; Read Paper
     </a>
     {% endif %}
 
