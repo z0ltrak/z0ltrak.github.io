@@ -6,7 +6,7 @@ malware_family: "INZ"
 malware_type: "rat"
 platform: "cross-platform"
 severity: "High"
-tags: ["supply-chain", "npm", "ethereum-c2", "vm-obfuscation", "app-injection", "deobfuscation", "javascript", "socket.io"]
+tags: ["supply-chain", "ethereum-c2", "vm-obfuscation", "deobfuscation"]
 repo: "https://github.com/z0ltrak/inz-teardown"
 ---
 

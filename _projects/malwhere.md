@@ -6,7 +6,7 @@ category: "research / tool"
 language: "Python + Docker"
 status: "active"
 icon: ">"
-tags: ["threat-intelligence", "mitre-attck", "stix", "cape-sandbox", "static-analysis", "dynamic-analysis", "automation", "yara"]
+tags: ["threat-intelligence", "mitre-attck", "automation"]
 repo: "https://github.com/z0ltrak/MalWhere"
 ---
 

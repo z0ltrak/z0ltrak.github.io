@@ -7,7 +7,7 @@ language: "Rust + Python"
 status: "active"
 icon: ">"
 presented_at: "Barcelona Cybersecurity Congress, Nov 2026"
-tags: ["rtsp", "rtp", "mitm", "arp-spoofing", "video-surveillance", "iot", "rust", "tokio"]
+tags: ["mitm", "video-surveillance", "iot"]
 repo: "https://github.com/z0ltrak/RTSpoofing"
 paper: "https://github.com/z0ltrak/RTSpoofing/blob/main/paper/rtspoofing-paper.pdf"
 ---

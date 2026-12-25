@@ -6,7 +6,7 @@ malware_family: "MopsStealer"
 malware_type: "infostealer"
 platform: "windows"
 severity: "High"
-tags: ["rust", "process-hollowing", "aes-gcm", "custom-crypto", "supply-chain", "github-abuse", "dll-sideloading", "uac-bypass", "amsi-bypass", "anti-analysis"]
+tags: ["process-hollowing", "custom-crypto", "supply-chain", "dll-sideloading", "amsi-bypass"]
 repo: "https://github.com/z0ltrak/mopsstealer-teardown"
 ---
 
