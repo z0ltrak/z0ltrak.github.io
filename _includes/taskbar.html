@@ -4,7 +4,9 @@
       <span class="start-icon">&#9654;</span> z0ltrak
     </a>
     <nav class="taskbar-tabs">
-      <a href="{{ '/' | relative_url }}" class="taskbar-tab {% if page.url == '/' %}active{% endif %}">teardowns</a>
+      <a href="{{ '/' | relative_url }}" class="taskbar-tab {% if page.url == '/' %}active{% endif %}">all</a>
+      <a href="{{ '/#teardowns' | relative_url }}" class="taskbar-tab {% if page.layout == 'teardown' %}active{% endif %}">teardowns</a>
+      <a href="{{ '/#projects' | relative_url }}" class="taskbar-tab {% if page.layout == 'project' %}active{% endif %}">projects</a>
       <a href="{{ '/about' | relative_url }}" class="taskbar-tab {% if page.url == '/about/' %}active{% endif %}">about</a>
     </nav>
   </div>

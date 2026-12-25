@@ -1,5 +1,5 @@
-title: "z0ltrak // malware teardowns"
-description: "Malware analysis, reverse engineering, and teardown research by z0ltrak."
+title: "z0ltrak"
+description: "Security research, malware analysis, and offensive tooling by z0ltrak."
 url: "https://z0ltrak.github.io"
 baseurl: ""
 author: "z0ltrak"
@@ -12,6 +12,9 @@ collections:
   teardowns:
     output: true
     permalink: /teardowns/:title/
+  projects:
+    output: true
+    permalink: /projects/:title/
 
 defaults:
   - scope:
@@ -19,6 +22,11 @@ defaults:
       type: "teardowns"
     values:
       layout: "teardown"
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "project"
   - scope:
       path: ""
       type: "posts"

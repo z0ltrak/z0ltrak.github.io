@@ -7,7 +7,7 @@ title: Home
   <div class="xp-titlebar">
     <span class="xp-titlebar-text">
       <span class="xp-titlebar-icon">🖥️</span>
-      z0ltrak // malware teardowns
+      z0ltrak
     </span>
     <div class="xp-titlebar-buttons">
       <span class="xp-btn xp-btn-min">─</span>
@@ -17,11 +17,15 @@ title: Home
   </div>
   <div class="xp-body hero-body">
     <h1>z0ltrak</h1>
-    <p class="tagline">malware analysis &amp; reverse engineering teardowns</p>
+    <p class="tagline">security research // malware analysis // offensive tooling</p>
     <div class="hero-stats">
       <div class="hero-stat">
         <div class="stat-num">{{ site.teardowns | size }}</div>
         <div class="stat-label">teardowns</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">{{ site.projects | size }}</div>
+        <div class="stat-label">projects</div>
       </div>
       <div class="hero-stat">
         <div class="stat-num">{{ site.teardowns | map: "malware_family" | uniq | size }}</div>
@@ -31,10 +35,11 @@ title: Home
   </div>
 </div>
 
-<div class="xp-window">
+<!-- Malware Teardowns -->
+<div class="xp-window" id="teardowns">
   <div class="xp-titlebar">
     <span class="xp-titlebar-text">
-      <span class="xp-titlebar-icon">📂</span>
+      <span class="xp-titlebar-icon">🦠</span>
       C:\teardowns
     </span>
     <div class="xp-titlebar-buttons">
@@ -45,8 +50,8 @@ title: Home
   </div>
   <div class="xp-body">
     <div class="teardown-list">
-      {% assign sorted = site.teardowns | sort: "date" | reverse %}
-      {% for teardown in sorted %}
+      {% assign sorted_teardowns = site.teardowns | sort: "date" | reverse %}
+      {% for teardown in sorted_teardowns %}
       <a href="{{ teardown.url | relative_url }}" class="teardown-card">
         <div class="teardown-card-header">
           <span class="teardown-card-title">{{ teardown.title }}</span>
@@ -88,12 +93,58 @@ title: Home
         </div>
       </a>
       {% endfor %}
+    </div>
+  </div>
+</div>
 
-      {% if site.teardowns.size == 0 %}
-      <p style="color: var(--text-muted); text-align: center; padding: 32px;">
-        No teardowns yet. Check back soon.
-      </p>
-      {% endif %}
+<!-- Projects & Tools -->
+<div class="xp-window" id="projects">
+  <div class="xp-titlebar">
+    <span class="xp-titlebar-text">
+      <span class="xp-titlebar-icon">🔧</span>
+      C:\projects
+    </span>
+    <div class="xp-titlebar-buttons">
+      <span class="xp-btn xp-btn-min">─</span>
+      <span class="xp-btn xp-btn-max">□</span>
+      <span class="xp-btn xp-btn-close">✕</span>
+    </div>
+  </div>
+  <div class="xp-body">
+    <div class="teardown-list">
+      {% assign sorted_projects = site.projects | sort: "date" | reverse %}
+      {% for project in sorted_projects %}
+      <a href="{{ project.url | relative_url }}" class="teardown-card">
+        <div class="teardown-card-header">
+          <span class="teardown-card-title">{{ project.icon | default: "🔧" }} {{ project.title }}</span>
+          <span class="teardown-card-date">{{ project.category }}</span>
+        </div>
+        {% if project.description %}
+        <div class="teardown-card-desc">{{ project.description }}</div>
+        {% endif %}
+        <div class="teardown-tags">
+          {% if project.language %}
+          <span class="tag tag-platform">{{ project.language }}</span>
+          {% endif %}
+          {% for tag in project.tags %}
+          {% assign t = tag | downcase %}
+          {% if t contains "evasion" or t contains "bypass" or t contains "amsi" or t contains "edr" %}
+          <span class="tag tag-evasion">{{ tag }}</span>
+          {% elsif t contains "exploit" or t contains "cve-" or t contains "overflow" %}
+          <span class="tag tag-exploit">{{ tag }}</span>
+          {% elsif t contains "mitm" or t contains "spoof" or t contains "arp" %}
+          <span class="tag tag-injection">{{ tag }}</span>
+          {% elsif t contains "c2" or t contains "beacon" or t contains "socket" %}
+          <span class="tag tag-c2">{{ tag }}</span>
+          {% elsif t contains "mitre" or t contains "attck" or t contains "stix" or t contains "threat-intel" %}
+          <span class="tag tag-tool">{{ tag }}</span>
+          {% else %}
+          <span class="tag tag-technique">{{ tag }}</span>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </a>
+      {% endfor %}
     </div>
   </div>
 </div>

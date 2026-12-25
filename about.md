@@ -7,18 +7,20 @@ permalink: /about/
 
 ## who
 
-Security researcher focused on malware analysis and reverse engineering. I tear apart malware to understand how it works, document my findings, and share the knowledge.
+Cybersecurity engineer. I reverse engineer malware, build offensive security tools, and publish the research. Presented at Barcelona Cybersecurity Congress 2026.
 
 ## what's here
 
-Each teardown is a deep dive into a malware sample: static analysis, dynamic behavior, network indicators, and anything else worth noting. The corresponding GitHub repositories contain the raw analysis artifacts: YARA rules, IOCs, decompiled code, pcaps, and tools used.
+**Teardowns** are full-chain malware analysis writeups: static and dynamic analysis, deobfuscation methodology, IOCs, detection rules. Each one has a companion GitHub repo with the raw artifacts.
+
+**Projects** are tools and research platforms I've built: offensive tooling, automated analysis pipelines, exploit proof-of-concepts.
 
 ## tools of the trade
 
-- **Disassembly & Decompilation:** Ghidra, IDA, radare2
-- **Dynamic Analysis:** x64dbg, Process Monitor, Wireshark
-- **Sandboxing:** Any.Run, custom VMs
-- **Scripting:** Python, YARA, CyberChef
+- **RE:** Ghidra, IDA, radare2, x64dbg
+- **Dynamic:** Process Monitor, Wireshark, CAPE Sandbox, Any.Run
+- **Offensive:** Rust, Python, Scapy, custom tooling
+- **Detection:** YARA, Sigma, STIX 2.1, MITRE ATT&CK
 
 ## contact
 

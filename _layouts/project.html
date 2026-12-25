@@ -1,0 +1,73 @@
+---
+layout: default
+---
+
+<a href="{{ '/' | relative_url }}" class="back-link">&#8592; back</a>
+
+<div class="xp-window">
+  <div class="xp-titlebar">
+    <span class="xp-titlebar-text">
+      <span class="xp-titlebar-icon">{{ page.icon | default: "🔧" }}</span>
+      {{ page.title }}
+    </span>
+    <div class="xp-titlebar-buttons">
+      <span class="xp-btn xp-btn-min">─</span>
+      <span class="xp-btn xp-btn-max">□</span>
+      <span class="xp-btn xp-btn-close">✕</span>
+    </div>
+  </div>
+  <div class="xp-body">
+
+    <div class="teardown-meta">
+      {% if page.category %}
+      <div class="meta-item">
+        <span class="meta-label">Category</span>
+        <span class="meta-value">{{ page.category }}</span>
+      </div>
+      {% endif %}
+      {% if page.language %}
+      <div class="meta-item">
+        <span class="meta-label">Language</span>
+        <span class="meta-value">{{ page.language }}</span>
+      </div>
+      {% endif %}
+      {% if page.status %}
+      <div class="meta-item">
+        <span class="meta-label">Status</span>
+        <span class="meta-value">{{ page.status }}</span>
+      </div>
+      {% endif %}
+      {% if page.presented_at %}
+      <div class="meta-item">
+        <span class="meta-label">Presented at</span>
+        <span class="meta-value">{{ page.presented_at }}</span>
+      </div>
+      {% endif %}
+    </div>
+
+    {% if page.tags %}
+    <div class="teardown-tags" style="margin-bottom: 20px;">
+      {% for tag in page.tags %}
+      <span class="tag tag-technique">{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    {% if page.repo %}
+    <a href="{{ page.repo }}" class="repo-link" target="_blank" rel="noopener">
+      &#128194; View Repository
+    </a>
+    {% endif %}
+
+    {% if page.paper %}
+    <a href="{{ page.paper }}" class="repo-link" target="_blank" rel="noopener" style="margin-left: 8px;">
+      &#128196; Read Paper
+    </a>
+    {% endif %}
+
+  </div>
+</div>
