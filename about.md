@@ -15,6 +15,10 @@ Cybersecurity engineer. I reverse engineer malware, break down exploit chains, b
 
 **Projects** are tools and research platforms I've built: offensive tooling, automated analysis pipelines, proof-of-concepts.
 
+## what's coming
+
+More exploit chain breakdowns, vulnerability research, and CVE analysis alongside the malware teardowns. If a chain, bug class, or technique is interesting enough to take apart, it'll end up here.
+
 ## tools of the trade
 
 - **RE:** Ghidra, IDA, radare2, x64dbg
