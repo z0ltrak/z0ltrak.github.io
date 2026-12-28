@@ -7,13 +7,13 @@ permalink: /about/
 
 ## who
 
-Cybersecurity engineer. I reverse engineer malware, build offensive security tools, and publish the research. Presented at Barcelona Cybersecurity Congress 2026.
+Cybersecurity engineer. I reverse engineer malware, break down exploit chains, build offensive security tools, and publish the research. Presented at Barcelona Cybersecurity Congress 2026.
 
 ## what's here
 
-**Teardowns** are full-chain malware analysis writeups: static and dynamic analysis, deobfuscation methodology, IOCs, detection rules. Each one has a companion GitHub repo with the raw artifacts.
+**Teardowns** are deep technical writeups: malware reverse engineering, exploit chain analysis, vulnerability root-cause breakdowns. Each one walks through the full chain with methodology, detection guidance, and ATT&CK mapping. Malware teardowns have companion GitHub repos with the raw artifacts.
 
-**Projects** are tools and research platforms I've built: offensive tooling, automated analysis pipelines, exploit proof-of-concepts.
+**Projects** are tools and research platforms I've built: offensive tooling, automated analysis pipelines, proof-of-concepts.
 
 ## tools of the trade
 
